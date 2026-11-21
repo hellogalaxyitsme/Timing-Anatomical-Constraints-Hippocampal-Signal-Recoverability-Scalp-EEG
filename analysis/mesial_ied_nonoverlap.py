@@ -1,4 +1,4 @@
-"""Mesial IED cohort on non-overlapping epochs (primary mesial analysis).
+"""Mesial IED cohort on overlap-screened epochs (primary mesial analysis).
 
 The 1-s epochs (512 Hz) of the mesial-network resource overlap in time when discharges occur < 1 s apart. Overlap is
 detected with the rule of ied_epoch_screening.py (two epochs sharing >= 32 identical consecutive samples of the

@@ -102,7 +102,7 @@ earlier outputs, so run them in this order:
 | 6 | `python analysis/primary_analyses.py --modules all` | `primary/` | working memory on common trial sets (H1-H3, sensitivity analyses), CCEP, units and IEDs, unseen-head perturbations |
 | 7 | `python analysis/wm_secondary.py` | `primary/` | band profile, ROI comparisons, rank and channel-subset analyses |
 | 8 | `python analysis/ied_epoch_screening.py` | `primary/` | IED epoch screening (overlap, flat-topped peaks) and screened 256-channel decomposition |
-| 9 | `python analysis/mesial_ied_nonoverlap.py` | `primary/` | mesial IED decomposition on non-overlapping epochs |
+| 9 | `python analysis/mesial_ied_nonoverlap.py` | `primary/` | mesial IED decomposition on overlap-screened epochs |
 
 Steps 6-9 accept `--smoke` for a reduced run (small permutation counts, two patients or subjects) written to
 `results/primary_smoke/`. Steps 4-9 use PyTorch on a CUDA GPU when available and fall back to the CPU, which is much
