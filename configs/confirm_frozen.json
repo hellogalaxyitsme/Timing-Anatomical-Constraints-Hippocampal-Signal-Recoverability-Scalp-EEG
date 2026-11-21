@@ -1,0 +1,112 @@
+{
+  "broadband_hz": [
+    2.0,
+    45.0
+  ],
+  "canonical_bands_hz": {
+    "alpha": [
+      8.0,
+      13.0
+    ],
+    "beta": [
+      13.0,
+      30.0
+    ],
+    "delta_lowtheta": [
+      2.0,
+      4.0
+    ],
+    "low_gamma": [
+      30.0,
+      45.0
+    ],
+    "theta": [
+      4.0,
+      8.0
+    ]
+  },
+  "codename": "relay-cert",
+  "common_8ch_montage": [
+    "A1",
+    "A2",
+    "C3",
+    "C4",
+    "F3",
+    "F4",
+    "O1",
+    "O2"
+  ],
+  "crossval": {
+    "fold_mode": "contiguous",
+    "max_pca_rank_hdeeg": 25,
+    "n_folds": 4,
+    "tau_max_s": 0.05
+  },
+  "ds004752_splits": {
+    "confirm_patients": [
+      "sub-06",
+      "sub-07",
+      "sub-08",
+      "sub-09",
+      "sub-10",
+      "sub-11",
+      "sub-12",
+      "sub-13",
+      "sub-14",
+      "sub-15"
+    ],
+    "dev_patients": [
+      "sub-01",
+      "sub-02",
+      "sub-03",
+      "sub-04",
+      "sub-05"
+    ]
+  },
+  "filter_band_hz": [
+    1.0,
+    45.0
+  ],
+  "forward_subspace": {
+    "full_montage_min_channels": 18,
+    "max_rank_full_montage": 4,
+    "max_rank_sparse_montage": 2,
+    "variance_target": 0.95
+  },
+  "fs_target_hz": 200.0,
+  "multitaper": {
+    "full_trial_8s": {
+      "k_tapers": 4,
+      "nw": 2.5
+    },
+    "phase_window_2s_3s": {
+      "k_tapers": 3,
+      "nw": 2.0
+    }
+  },
+  "project": "P3_Hippocampus_Direct_vs_Relayed",
+  "surrogates": {
+    "n_perm_confirm": 2000,
+    "n_perm_dev": 1000,
+    "seed": 20261118
+  },
+  "task_windows_s": {
+    "encoding": [
+      0.0,
+      2.0
+    ],
+    "full_trial": [
+      0.0,
+      8.0
+    ],
+    "maintenance_full": [
+      2.0,
+      5.0
+    ],
+    "maintenance_matched_2s": [
+      2.5,
+      4.5
+    ]
+  },
+  "version": "1.0.0-FROZEN-CONFIRM"
+}

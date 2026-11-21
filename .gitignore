@@ -1,0 +1,22 @@
+# Data and outputs (public datasets are downloaded separately; results are regenerated)
+data/
+results/
+verification/*_report.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

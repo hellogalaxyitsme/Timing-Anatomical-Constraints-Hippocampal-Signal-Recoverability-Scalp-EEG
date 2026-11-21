@@ -1,0 +1,8 @@
+# Versions used for the reported analyses (Python 3.10.12)
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+mne==1.10.2
+h5py==3.16.0
+torch==2.10.0
+pytest>=7.4

@@ -1,0 +1,6 @@
+# Normalize text files
+* text=auto
+
+# The frozen configuration is verified by SHA-256; keep it byte-exact on every platform
+configs/confirm_frozen.json -text
+configs/confirm_frozen.sha256 -text

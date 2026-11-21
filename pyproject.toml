@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recoverability"
+version = "1.0.0"
+description = "Precision-weighted cross-spectral decomposition of scalp-recoverable intracranial signal variance under timing and anatomical constraints"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+# Dataset readers and forward models used by the analysis scripts
+analysis = [
+    "mne>=1.6",
+    "h5py>=3.9",
+]
+# Batched surrogate engines (CUDA); the package falls back to NumPy without it
+gpu = [
+    "torch>=2.1",
+]
+dev = [
+    "pytest>=7.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
