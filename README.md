@@ -107,7 +107,7 @@ earlier outputs, so run them in this order:
 | 10 | `python analysis/sensitivity_sweeps_and_controls.py --modules all` | `derived/` | delay-bound sweep ($\tau_{\max}\in[0,200]\text{ ms}$), $2\text{--}30\text{ Hz}$ restriction, referencing comparisons, sensor-chain & phase-slope simulations, HD-EEG PCA sweeps, $10^6$-draw WM group tests |
 | 11 | `python analysis/constant_phase_decomposition.py` | `derived/` | zero-delay constant-phase ($\mathcal{N}_{T,0}$) decomposition on `ds004752` ($B=400$ refitted surrogates) |
 | 12 | `python analysis/paired_constant_phase_bootstrap.py` | `derived/` | 200,000-draw paired patient-level percentile bootstrap and leave-one-patient-out contrasts for $\mathcal{N}_T \to \mathcal{N}_{T,0} \to \mathcal{N}_{T,\tau}$ |
-| 13 | `python analysis/human_scale_benchmarks.py` | `derived/` | 12-cell human-scale matched-baseline Monte Carlo grid ($R^2_{\mathrm{total}}\in\{5\%,10\%,15\%\}\times\{0\%,15\%,30\%,50\%\}$) |
+| 13 | `python analysis/human_scale_benchmarks.py` | `derived/` | 12-cell human-scale matched-baseline Monte Carlo grid (`R^2_total` in {5%, 10%, 15%} x incompatible share in {0%, 15%, 30%, 50%}) |
 | 14 | `python analysis/theoretical_boundary_checks.py` | `derived/` | 500,000-draw isotropic Wishart phase-cone check, partially saturated boundary calibration, and exact sign-flip $p$-values |
 | 15 | `python analysis/fixed_cohort_pca_and_n200.py` | `derived/` | fixed-cohort ($n=28$) CCEP PCA rank plateau and high-replication ($n=200, B=100$) human-scale calibration |
 | 16 | `python analysis/paired_phase_delay_coverage.py` | `derived/` | non-overlapping 100-cohort ($1,400$ independent draws) interval-coverage evaluation and paired phase-plus-delay benchmark |
