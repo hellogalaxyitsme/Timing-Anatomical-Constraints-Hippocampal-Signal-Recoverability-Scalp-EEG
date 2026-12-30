@@ -1,0 +1,181 @@
+{
+  "provenance": {
+    "script": "analysis/sensitivity_sweeps_and_controls.py",
+    "script_sha256": "1e8622294c94270dc8146f145496bb73fde31c954a974e5fcf48d5f112d4f1e4",
+    "mode": "full",
+    "settings": {
+      "module": "sensor_sim",
+      "smoke": false
+    },
+    "started_utc": "2026-12-23T14:44:01.752022Z",
+    "numpy": "2.2.6",
+    "torch": "2.10.0+cu128",
+    "cuda": true,
+    "gpu": "NVIDIA RTX A5000",
+    "runtime_s": 393.9
+  },
+  "result": {
+    "G4a_quasistatic_bipolar": [
+      {
+        "contact_spacing_mm": 3.5,
+        "population_R2_total": 0.014057472188297034,
+        "population_incomp_NT": 1.7797789566151332e-32,
+        "population_incomp_NT_loose": 1.7797789566151332e-32,
+        "max_imag_Syh": 0.0
+      },
+      {
+        "contact_spacing_mm": 5.0,
+        "population_R2_total": 0.02480483481742944,
+        "population_incomp_NT": 3.0383695418398885e-32,
+        "population_incomp_NT_loose": 3.0383695418398885e-32,
+        "max_imag_Syh": 0.0
+      }
+    ],
+    "G4b_complex_sensor_transfer": [
+      {
+        "condition": "baseline_flat_quasistatic",
+        "max_phase_deg_2_45hz": 0.0,
+        "population_R2_total": 0.6424300543333488,
+        "population_NT": 1.3140257269344218e-30,
+        "population_NT_tau": 1.3140265936649777e-30,
+        "population_NT_loose": 1.3140257269344218e-30,
+        "population_NT_tau_share": 2.0454002498817497e-30,
+        "population_NT_loose_share": 2.0453989007379014e-30,
+        "mc_L": 128,
+        "mc_n_reps": 100,
+        "mc_total_mean": 0.6210783507397997,
+        "mc_NT_mean": -9.687973557624082e-05,
+        "mc_NT_tau_mean": 8.076857524637536e-05,
+        "mc_NT_tau_se": 0.00025809034101897287
+      },
+      {
+        "condition": "clinical_RC_voltage_divider",
+        "max_phase_deg_2_45hz": 1.3648757249854775,
+        "population_R2_total": 0.6422151803302791,
+        "population_NT": 3.4660569578579224e-05,
+        "population_NT_tau": 1.292301641906336e-06,
+        "population_NT_loose": 1.930440727504331e-30,
+        "population_NT_tau_share": 2.0122564546694923e-06,
+        "population_NT_loose_share": 3.005909524766359e-30,
+        "mc_L": 128,
+        "mc_n_reps": 100,
+        "mc_total_mean": 0.6208526382695073,
+        "mc_NT_mean": -3.789818461495775e-05,
+        "mc_NT_tau_mean": 8.254517946660496e-05,
+        "mc_NT_tau_se": 0.00025815205677620016
+      },
+      {
+        "condition": "common_powerlaw_gain_f0p5_real",
+        "max_phase_deg_2_45hz": 0.0,
+        "population_R2_total": 0.5771589443601768,
+        "population_NT": 8.968273004116872e-31,
+        "population_NT_tau": 8.9682889082279e-31,
+        "population_NT_loose": 8.968273004116872e-31,
+        "population_NT_tau_share": 1.553868132143375e-30,
+        "population_NT_loose_share": 1.553865376557382e-30,
+        "mc_L": 128,
+        "mc_n_reps": 100,
+        "mc_total_mean": 0.5522396233832145,
+        "mc_NT_mean": -9.285728736917877e-05,
+        "mc_NT_tau_mean": 9.842033019410925e-05,
+        "mc_NT_tau_se": 0.0002573683102911642
+      },
+      {
+        "condition": "common_powerlaw_f0p5_plus_30deg_nonlinear_phase",
+        "max_phase_deg_2_45hz": 29.999999999999996,
+        "population_R2_total": 0.5771589443601768,
+        "population_NT": 0.02384715172317502,
+        "population_NT_tau": 0.001104653027144768,
+        "population_NT_loose": 1.0277924129522837e-30,
+        "population_NT_tau_share": 0.0019139494205870052,
+        "population_NT_loose_share": 1.78077880104876e-30,
+        "mc_L": 128,
+        "mc_n_reps": 100,
+        "mc_total_mean": 0.552144596468818,
+        "mc_NT_mean": 0.02234580888965581,
+        "mc_NT_tau_mean": 0.0009387038421318293,
+        "mc_NT_tau_se": 0.00026836458454745866
+      },
+      {
+        "condition": "per_channel_phase_jitter_0p1deg",
+        "max_phase_deg_2_45hz": 0.2353236120521446,
+        "population_R2_total": 0.6424300620677864,
+        "population_NT": 8.692196452323259e-07,
+        "population_NT_tau": 8.251414055841595e-07,
+        "population_NT_loose": 8.240980223780975e-07,
+        "population_NT_tau_share": 1.2844065903894362e-06,
+        "population_NT_loose_share": 1.2827824708662875e-06,
+        "mc_L": 128,
+        "mc_n_reps": 100,
+        "mc_total_mean": 0.6210784413176137,
+        "mc_NT_mean": -9.950267084887894e-05,
+        "mc_NT_tau_mean": 7.738329807696686e-05,
+        "mc_NT_tau_se": 0.000257873981477675
+      },
+      {
+        "condition": "per_channel_phase_jitter_1deg",
+        "max_phase_deg_2_45hz": 2.8546708599334982,
+        "population_R2_total": 0.642433018432356,
+        "population_NT": 0.00015248246976003513,
+        "population_NT_tau": 0.00015247263782539738,
+        "population_NT_loose": 0.0001524725862758958,
+        "population_NT_tau_share": 0.00023733624121228408,
+        "population_NT_loose_share": 0.0002373361609712315,
+        "mc_L": 128,
+        "mc_n_reps": 100,
+        "mc_total_mean": 0.6210849426087857,
+        "mc_NT_mean": 5.297483036852237e-05,
+        "mc_NT_tau_mean": 0.00022968168279853752,
+        "mc_NT_tau_se": 0.0002557902813296764
+      },
+      {
+        "condition": "per_channel_phase_jitter_5deg",
+        "max_phase_deg_2_45hz": 18.212550101686176,
+        "population_R2_total": 0.6427858082249341,
+        "population_NT": 0.010179440924194264,
+        "population_NT_tau": 0.01017367221761181,
+        "population_NT_loose": 0.010172601195205645,
+        "population_NT_tau_share": 0.015827468633301985,
+        "population_NT_loose_share": 0.015825802413555905,
+        "mc_L": 128,
+        "mc_n_reps": 100,
+        "mc_total_mean": 0.6214146712390122,
+        "mc_NT_mean": 0.008264465991914634,
+        "mc_NT_tau_mean": 0.0084303613249286,
+        "mc_NT_tau_se": 0.0003807692048060472
+      },
+      {
+        "condition": "per_channel_phase_jitter_15deg",
+        "max_phase_deg_2_45hz": 42.680997024540694,
+        "population_R2_total": 0.6449405150714876,
+        "population_NT": 0.05035464848169423,
+        "population_NT_tau": 0.048908987893097035,
+        "population_NT_loose": 0.04889357192801595,
+        "population_NT_tau_share": 0.0758348820552478,
+        "population_NT_loose_share": 0.07581097912975183,
+        "mc_L": 128,
+        "mc_n_reps": 100,
+        "mc_total_mean": 0.6235134273885055,
+        "mc_NT_mean": 0.04209386450889924,
+        "mc_NT_tau_mean": 0.041079464455314116,
+        "mc_NT_tau_se": 0.00065151501792356
+      },
+      {
+        "condition": "per_channel_phase_jitter_30deg",
+        "max_phase_deg_2_45hz": 92.7456582690706,
+        "population_R2_total": 0.646255003817285,
+        "population_NT": 0.11384401897725042,
+        "population_NT_tau": 0.1069852775915638,
+        "population_NT_loose": 0.10691256328793439,
+        "population_NT_tau_share": 0.16554653652138165,
+        "population_NT_loose_share": 0.1654340200948938,
+        "mc_L": 128,
+        "mc_n_reps": 100,
+        "mc_total_mean": 0.6249824908508468,
+        "mc_NT_mean": 0.09993853336859086,
+        "mc_NT_tau_mean": 0.09352055864376077,
+        "mc_NT_tau_se": 0.0009802861124934628
+      }
+    ]
+  }
+}

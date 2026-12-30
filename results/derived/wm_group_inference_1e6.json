@@ -1,0 +1,1069 @@
+{
+  "provenance": {
+    "script": "analysis/sensitivity_sweeps_and_controls.py",
+    "script_sha256": "1e8622294c94270dc8146f145496bb73fde31c954a974e5fcf48d5f112d4f1e4",
+    "mode": "full",
+    "settings": {
+      "module": "uncensored_stats",
+      "smoke": false
+    },
+    "started_utc": "2026-12-23T14:40:30.034903Z",
+    "numpy": "2.2.6",
+    "torch": "2.10.0+cu128",
+    "cuda": true,
+    "gpu": "NVIDIA RTX A5000",
+    "runtime_s": 6.2
+  },
+  "result": {
+    "tests": [
+      {
+        "n": 9,
+        "mean": 0.10203323216883114,
+        "ci95": [
+          0.06141360185491876,
+          0.15402776769650628
+        ],
+        "median": 0.07884343241099014,
+        "iqr": [
+          0.04466418833939319,
+          0.10915784245624705
+        ],
+        "n_positive": 9,
+        "cohen_dz": 1.3147218125290216,
+        "p_sign_flip": 0.001953125,
+        "values": [
+          0.07884343241099014,
+          0.04083913620294046,
+          0.04466418833939319,
+          0.09788723548560785,
+          0.0324480520837841,
+          0.27672707214570497,
+          0.07082476000715887,
+          0.10915784245624705,
+          0.16690737038765366
+        ],
+        "product_null_mean": 0.003415017307680373,
+        "product_null_sd": 0.0007353409689133516,
+        "z_null": 134.11222688555435,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.09861821486115079,
+        "null_centred_ci95": [
+          0.057935046996262354,
+          0.15156435196728088
+        ],
+        "null_centred_cohen_dz": 1.2738678960518046,
+        "null_centred_n_positive": 9,
+        "null_centred_p_sign_flip": 0.001953125,
+        "test": "WM Eval H1: R2_total (label)",
+        "family": "WM confirmatory (Holm)",
+        "role": "confirmatory"
+      },
+      {
+        "n": 9,
+        "mean": 0.02906397079042966,
+        "ci95": [
+          0.016329081671030015,
+          0.047544227616959166
+        ],
+        "median": 0.022072884839006515,
+        "iqr": [
+          0.015432308650114706,
+          0.028527141347961558
+        ],
+        "n_positive": 9,
+        "cohen_dz": 1.0806332383661792,
+        "p_sign_flip": 0.001953125,
+        "values": [
+          0.027320862027090883,
+          0.007635015195966384,
+          0.015432308650114706,
+          0.020099585392567728,
+          0.010628226264057449,
+          0.09730792688119251,
+          0.022072884839006515,
+          0.032551786515909176,
+          0.028527141347961558
+        ],
+        "product_null_mean": 0.0015437778409505545,
+        "product_null_sd": 0.00040143661805844126,
+        "z_null": 68.55426663013763,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.027520192949479102,
+        "null_centred_ci95": [
+          0.015008597403167194,
+          0.04664247395960666
+        ],
+        "null_centred_cohen_dz": 1.0197888040590346,
+        "null_centred_n_positive": 9,
+        "null_centred_p_sign_flip": 0.001953125,
+        "test": "WM Eval H2: N_{T,tau} (label)",
+        "family": "WM confirmatory (Holm)",
+        "role": "confirmatory"
+      },
+      {
+        "n": 6,
+        "mean": 0.015770503115533255,
+        "ci95": [
+          0.0010532907201585113,
+          0.04415044565164985
+        ],
+        "median": 0.0012415582347666343,
+        "iqr": [
+          0.001126138470028284,
+          0.00330596116456072
+        ],
+        "n_positive": 6,
+        "cohen_dz": 0.4563146048419546,
+        "p_sign_flip": 0.015625,
+        "values": [
+          0.0007810267489080653,
+          0.0011595845903459355,
+          0.003966770926351849,
+          0.001323531879187333,
+          0.0011149897632557334,
+          0.08627711478515061
+        ],
+        "product_null_mean": -0.00014899274111765826,
+        "product_null_sd": 0.00020861759958148507,
+        "z_null": 76.30945753660075,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.015919495856650912,
+        "null_centred_ci95": [
+          0.0011407162320866819,
+          0.04414928900394666
+        ],
+        "null_centred_cohen_dz": 0.4642276976322212,
+        "null_centred_n_positive": 6,
+        "null_centred_p_sign_flip": 0.015625,
+        "test": "WM Eval H3: Delta_{A,0.065} (full)",
+        "family": "WM confirmatory (Holm)",
+        "role": "confirmatory"
+      },
+      {
+        "n": 5,
+        "mean": 0.10417800155708441,
+        "ci95": [
+          0.056625388915033104,
+          0.15173061419913575
+        ],
+        "median": 0.14196501855435487,
+        "iqr": [
+          0.038959690274202374,
+          0.14917626423296873
+        ],
+        "n_positive": 5,
+        "cohen_dz": 1.6474828920819504,
+        "p_sign_flip": 0.03125,
+        "values": [
+          0.15916776198769317,
+          0.038959690274202374,
+          0.031621272736202945,
+          0.14196501855435487,
+          0.14917626423296873
+        ],
+        "product_null_mean": 0.0032939155257725892,
+        "product_null_sd": 0.001461050139871927,
+        "z_null": 69.04902390287245,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.10088408603131183,
+        "null_centred_ci95": [
+          0.054743292583020076,
+          0.14555874077884035
+        ],
+        "null_centred_cohen_dz": 1.6554511227133821,
+        "null_centred_n_positive": 5,
+        "null_centred_p_sign_flip": 0.03125,
+        "test": "WM Disc: R2_total (label)",
+        "family": "WM discovery",
+        "role": "exploratory"
+      },
+      {
+        "n": 5,
+        "mean": 0.030806236746770604,
+        "ci95": [
+          0.015542496869032054,
+          0.04614061106254989
+        ],
+        "median": 0.03655991061520985,
+        "iqr": [
+          0.01134573792659876,
+          0.04149663297206169
+        ],
+        "n_positive": 5,
+        "cohen_dz": 1.5342109050674355,
+        "p_sign_flip": 0.03125,
+        "values": [
+          0.055574939376708085,
+          0.01134573792659876,
+          0.009053962843274648,
+          0.03655991061520985,
+          0.04149663297206169
+        ],
+        "product_null_mean": 0.001516691899104207,
+        "product_null_sd": 0.0008148699697607011,
+        "z_null": 35.9438265423718,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.0292895448476664,
+        "null_centred_ci95": [
+          0.014450126564489286,
+          0.04412896313084351
+        ],
+        "null_centred_cohen_dz": 1.5062359017551925,
+        "null_centred_n_positive": 5,
+        "null_centred_p_sign_flip": 0.03125,
+        "test": "WM Disc: N_{T,tau} (label)",
+        "family": "WM discovery",
+        "role": "exploratory"
+      },
+      {
+        "n": 9,
+        "mean": 0.021436549134636444,
+        "ci95": [
+          0.009726136928846876,
+          0.03907135242588991
+        ],
+        "median": 0.013498754728314927,
+        "iqr": [
+          0.007600029345486347,
+          0.019840897997449182
+        ],
+        "n_positive": 9,
+        "cohen_dz": 0.8271681779640774,
+        "p_sign_flip": 0.001953125,
+        "values": [
+          0.015432248089327468,
+          0.003966391364904643,
+          0.007600029345486347,
+          0.010952999680643453,
+          0.006059455453246421,
+          0.08766638264319926,
+          0.013498754728314927,
+          0.019840897997449182,
+          0.02791178290915628
+        ],
+        "product_null_mean": 0.0020005937502182766,
+        "product_null_sd": 0.00031246802495996784,
+        "z_null": 62.201421687573394,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.019435955384418165,
+        "null_centred_ci95": [
+          0.007783810309524805,
+          0.03758928483215392
+        ],
+        "null_centred_cohen_dz": 0.7470951458311812,
+        "null_centred_n_positive": 9,
+        "null_centred_p_sign_flip": 0.001953125,
+        "test": "WM Eval: EB N_{T'} (label)",
+        "family": "WM secondary",
+        "role": "exploratory"
+      },
+      {
+        "n": 14,
+        "mean": 0.10279922123606444,
+        "ci95": [
+          0.06959583566401649,
+          0.1400206631339869
+        ],
+        "median": 0.08836533394829899,
+        "iqr": [
+          0.041795399237053645,
+          0.14737345281331526
+        ],
+        "n_positive": 14,
+        "cohen_dz": 1.4629037253139363,
+        "p_sign_flip": 6.103515625e-05,
+        "values": [
+          0.15916776198769317,
+          0.038959690274202374,
+          0.031621272736202945,
+          0.14196501855435487,
+          0.14917626423296873,
+          0.07884343241099014,
+          0.04083913620294046,
+          0.04466418833939319,
+          0.09788723548560785,
+          0.0324480520837841,
+          0.27672707214570497,
+          0.07082476000715887,
+          0.10915784245624705,
+          0.16690737038765366
+        ],
+        "product_null_mean": 0.0033717666712847366,
+        "product_null_sd": 0.0007040898067357883,
+        "z_null": 141.2141655987503,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.09942745456477972,
+        "null_centred_ci95": [
+          0.06671494849440404,
+          0.13619802761740785
+        ],
+        "null_centred_cohen_dz": 1.4303307991213476,
+        "null_centred_n_positive": 14,
+        "null_centred_p_sign_flip": 6.103515625e-05,
+        "test": "WM Pooled: R2_total (label)",
+        "family": "WM pooled",
+        "role": "exploratory"
+      },
+      {
+        "n": 14,
+        "mean": 0.0403391758192575,
+        "ci95": [
+          0.027660525277755883,
+          0.0547031311468873
+        ],
+        "median": 0.038969881567916254,
+        "iqr": [
+          0.018265630033678485,
+          0.04985844752510155
+        ],
+        "n_positive": 14,
+        "cohen_dz": 1.4836402461032525,
+        "p_sign_flip": 6.103515625e-05,
+        "values": [
+          0.06554425093219515,
+          0.020210032982731427,
+          0.012807181438551231,
+          0.04990900655084399,
+          0.07028289809066526,
+          0.04970677044787424,
+          0.014295140518054882,
+          0.017617495717327503,
+          0.04648797379731425,
+          0.010360862476014199,
+          0.10569080133775972,
+          0.023896284044440698,
+          0.04444234158718558,
+          0.03349742154864692
+        ],
+        "product_null_mean": 0.0012959250870551743,
+        "product_null_sd": 0.0004160944279434522,
+        "z_null": 93.83266900538345,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.03904325073220233,
+        "null_centred_ci95": [
+          0.026430953574731422,
+          0.05338514453203111
+        ],
+        "null_centred_cohen_dz": 1.4534966275049823,
+        "null_centred_n_positive": 14,
+        "null_centred_p_sign_flip": 6.103515625e-05,
+        "test": "WM Pooled: N_T (label)",
+        "family": "WM pooled",
+        "role": "exploratory"
+      },
+      {
+        "n": 14,
+        "mean": 0.029686208631979995,
+        "ci95": [
+          0.019269932055339514,
+          0.04325499218224879
+        ],
+        "median": 0.0246968734330487,
+        "iqr": [
+          0.012367380607477746,
+          0.03555787959038468
+        ],
+        "n_positive": 14,
+        "cohen_dz": 1.243471239559697,
+        "p_sign_flip": 6.103515625e-05,
+        "values": [
+          0.055574939376708085,
+          0.01134573792659876,
+          0.009053962843274648,
+          0.03655991061520985,
+          0.04149663297206169,
+          0.027320862027090883,
+          0.007635015195966384,
+          0.015432308650114706,
+          0.020099585392567728,
+          0.010628226264057449,
+          0.09730792688119251,
+          0.022072884839006515,
+          0.032551786515909176,
+          0.028527141347961558
+        ],
+        "product_null_mean": 0.0015341042902911445,
+        "product_null_sd": 0.00038896504954356084,
+        "z_null": 72.37695102612568,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.02815210434168885,
+        "null_centred_ci95": [
+          0.017817587397243,
+          0.04144399447437661
+        ],
+        "null_centred_cohen_dz": 1.1840775789990052,
+        "null_centred_n_positive": 14,
+        "null_centred_p_sign_flip": 6.103515625e-05,
+        "test": "WM Pooled: N_{T,tau} (label)",
+        "family": "WM pooled",
+        "role": "exploratory"
+      },
+      {
+        "n": 14,
+        "mean": 0.022061992940098075,
+        "ci95": [
+          0.012569151944771447,
+          0.03489601917725282
+        ],
+        "median": 0.014465501408821198,
+        "iqr": [
+          0.006444598926306402,
+          0.028624478661233486
+        ],
+        "n_positive": 14,
+        "cohen_dz": 0.9732913922919045,
+        "p_sign_flip": 6.103515625e-05,
+        "values": [
+          0.04085079296385992,
+          0.005100640873346263,
+          0.0030749835076598663,
+          0.028862043911925886,
+          0.03805049769285306,
+          0.015432248089327468,
+          0.003966391364904643,
+          0.007600029345486347,
+          0.010952999680643453,
+          0.006059455453246421,
+          0.08766638264319926,
+          0.013498754728314927,
+          0.019840897997449182,
+          0.02791178290915628
+        ],
+        "product_null_mean": 0.002320392196930595,
+        "product_null_sd": 0.00044323012490855076,
+        "z_null": 44.54029551181941,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.019741600743167474,
+        "null_centred_ci95": [
+          0.010284171171319847,
+          0.032086536153896075
+        ],
+        "null_centred_cohen_dz": 0.8870350265178565,
+        "null_centred_n_positive": 14,
+        "null_centred_p_sign_flip": 6.103515625e-05,
+        "test": "WM Pooled: EB N_{T'} (label)",
+        "family": "WM pooled",
+        "role": "exploratory"
+      },
+      {
+        "n": 9,
+        "mean": 0.014600995472466615,
+        "ci95": [
+          0.0011066013700976442,
+          0.03389235090674782
+        ],
+        "median": 0.0011595845903459355,
+        "iqr": [
+          0.000921577002225237,
+          0.003966770926351849
+        ],
+        "n_positive": 9,
+        "cohen_dz": 0.5017678215142839,
+        "p_sign_flip": 0.001953125,
+        "values": [
+          0.035025525769657694,
+          0.000921577002225237,
+          0.0008388377871170799,
+          0.0007810267489080653,
+          0.0011595845903459355,
+          0.003966770926351849,
+          0.001323531879187333,
+          0.0011149897632557334,
+          0.08627711478515061
+        ],
+        "product_null_mean": -0.00025191492460009186,
+        "product_null_sd": 0.00015073274605161346,
+        "z_null": 98.53804688186877,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.014852910397066706,
+        "null_centred_ci95": [
+          0.0012359682913447038,
+          0.033715908185849436
+        ],
+        "null_centred_cohen_dz": 0.512306477502591,
+        "null_centred_n_positive": 9,
+        "null_centred_p_sign_flip": 0.001953125,
+        "test": "WM Pooled: Delta_{A,0.065} (full)",
+        "family": "WM pooled",
+        "role": "exploratory"
+      },
+      {
+        "n": 11,
+        "mean": 0.09086151831123362,
+        "ci95": [
+          0.05763303382435039,
+          0.12397061550577052
+        ],
+        "median": 0.09788723548560785,
+        "iqr": [
+          0.03737881610599481,
+          0.13759041537406502
+        ],
+        "n_positive": 11,
+        "cohen_dz": 1.5312261775999987,
+        "p_sign_flip": 0.00048828125,
+        "values": [
+          0.18342840240119465,
+          0.031621272736202945,
+          0.14449987745595244,
+          0.16123491488079267,
+          0.10353279554680421,
+          0.04313635947578668,
+          0.09788723548560785,
+          0.02719498081607857,
+          0.06655398088589108,
+          0.1306809532921776,
+          0.009705928447081262
+        ],
+        "product_null_mean": 0.003440413463152955,
+        "product_null_sd": 0.0010046319849674474,
+        "z_null": 87.01803860138232,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.08742110484808069,
+        "null_centred_ci95": [
+          0.05515067300884084,
+          0.11924530841557072
+        ],
+        "null_centred_cohen_dz": 1.507492542780667,
+        "null_centred_n_positive": 11,
+        "null_centred_p_sign_flip": 0.00048828125,
+        "test": "WM Pooled S3: R2_total (coord-qual)",
+        "family": "WM anatomy sensitivity",
+        "role": "exploratory"
+      },
+      {
+        "n": 11,
+        "mean": 0.026286576955882945,
+        "ci95": [
+          0.01637657551322745,
+          0.03685097453961375
+        ],
+        "median": 0.027059798813846733,
+        "iqr": [
+          0.008490232019917976,
+          0.03695372238382154
+        ],
+        "n_positive": 11,
+        "cohen_dz": 1.4349803742684453,
+        "p_sign_flip": 0.00048828125,
+        "values": [
+          0.06391871805585689,
+          0.009053962843274648,
+          0.038203592175431254,
+          0.04153775452472574,
+          0.03570385259221183,
+          0.0072894778179738474,
+          0.020099585392567728,
+          0.007926501196561303,
+          0.027059798813846733,
+          0.03224339054168865,
+          0.006115712560573824
+        ],
+        "product_null_mean": 0.0016845620863435537,
+        "product_null_sd": 0.0006019721111640051,
+        "z_null": 40.869027673005704,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.024602014869539394,
+        "null_centred_ci95": [
+          0.014876658852587163,
+          0.035207753547547856
+        ],
+        "null_centred_cohen_dz": 1.3658423223706906,
+        "null_centred_n_positive": 11,
+        "null_centred_p_sign_flip": 0.00048828125,
+        "test": "WM Pooled S3: N_{T,tau} (coord-qual)",
+        "family": "WM anatomy sensitivity",
+        "role": "exploratory"
+      },
+      {
+        "n": 7,
+        "mean": 0.06838460484991818,
+        "ci95": [
+          0.03799821691908523,
+          0.09878602500444543
+        ],
+        "median": 0.06655398088589108,
+        "iqr": [
+          0.03516567014593262,
+          0.10071001551620604
+        ],
+        "n_positive": 7,
+        "cohen_dz": 1.5441759840175096,
+        "p_sign_flip": 0.0078125,
+        "values": [
+          0.10353279554680421,
+          0.04313635947578668,
+          0.09788723548560785,
+          0.02719498081607857,
+          0.06655398088589108,
+          0.1306809532921776,
+          0.009705928447081262
+        ],
+        "product_null_mean": 0.00323686973600254,
+        "product_null_sd": 0.0009573891626273719,
+        "z_null": 68.04728699365064,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.06514773511391563,
+        "null_centred_ci95": [
+          0.03551770610892436,
+          0.09503968420324639
+        ],
+        "null_centred_cohen_dz": 1.5142918714963967,
+        "null_centred_n_positive": 7,
+        "null_centred_p_sign_flip": 0.0078125,
+        "test": "WM Eval S3: R2_total (coord-qual)",
+        "family": "WM anatomy sensitivity",
+        "role": "exploratory"
+      },
+      {
+        "n": 7,
+        "mean": 0.019491188416489134,
+        "ci95": [
+          0.010959651761127726,
+          0.02818622310192404
+        ],
+        "median": 0.020099585392567728,
+        "iqr": [
+          0.007607989507267575,
+          0.029651594677767693
+        ],
+        "n_positive": 7,
+        "cohen_dz": 1.5533825649711468,
+        "p_sign_flip": 0.0078125,
+        "values": [
+          0.03570385259221183,
+          0.0072894778179738474,
+          0.020099585392567728,
+          0.007926501196561303,
+          0.027059798813846733,
+          0.03224339054168865,
+          0.006115712560573824
+        ],
+        "product_null_mean": 0.00159864573547993,
+        "product_null_sd": 0.000583730940433838,
+        "z_null": 30.652037508430144,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.0178925426810092,
+        "null_centred_ci95": [
+          0.00973315161346989,
+          0.02648050917510129
+        ],
+        "null_centred_cohen_dz": 1.4550685952983962,
+        "null_centred_n_positive": 7,
+        "null_centred_p_sign_flip": 0.0078125,
+        "test": "WM Eval S3: N_{T,tau} (coord-qual)",
+        "family": "WM anatomy sensitivity",
+        "role": "exploratory"
+      },
+      {
+        "n": 4,
+        "mean": 0.002085099061321834,
+        "ci95": [
+          0.0011147449986783874,
+          0.003630246447200229
+        ],
+        "median": 0.0014098709249773488,
+        "iqr": [
+          0.001138309073698359,
+          0.002356660912600824
+        ],
+        "n_positive": 4,
+        "cohen_dz": 1.3034182065772115,
+        "p_sign_flip": 0.0625,
+        "values": [
+          0.0016578687012363668,
+          0.0010676168486384438,
+          0.0011618731487183307,
+          0.004453037546694195
+        ],
+        "product_null_mean": -0.00011557741454064559,
+        "product_null_sd": 0.00014953980303259788,
+        "z_null": 14.716325896074363,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.99999000001e-07,
+        "null_centred_mean": 0.00220067647586248,
+        "null_centred_ci95": [
+          0.0013040744158624713,
+          0.0037211385459027875
+        ],
+        "null_centred_cohen_dz": 1.4173511513054102,
+        "null_centred_n_positive": 4,
+        "null_centred_p_sign_flip": 0.0625,
+        "test": "WM Eval S3: Delta_{A,0.065} (full)",
+        "family": "WM anatomy sensitivity",
+        "role": "exploratory"
+      },
+      {
+        "n": 14,
+        "mean": 0.013417859424878418,
+        "ci95": [
+          0.005307467710590014,
+          0.024090259550625798
+        ],
+        "median": 0.006032839817104785,
+        "iqr": [
+          0.002258713714664134,
+          0.014458799292245823
+        ],
+        "n_positive": 13,
+        "cohen_dz": 0.7006180012599246,
+        "p_sign_flip": 0.00030517578125,
+        "values": [
+          0.07027103208880764,
+          0.007151942641354302,
+          0.0030317740529442537,
+          0.002001026935237428,
+          0.011193277466859528,
+          0.004913736992855267,
+          0.00010028520665121576,
+          -0.0012482973240272555,
+          0.00354604342427573,
+          0.015547306567374589,
+          0.0314834318851276,
+          0.0011386521004634253,
+          0.027693309176705233,
+          0.01102651073366891
+        ],
+        "product_null_mean": 0.0011718385049872533,
+        "product_null_sd": 0.001873942678406456,
+        "z_null": 6.534896216945552,
+        "p_product_null": 9.99999000001e-07,
+        "p_product_null_exceed_count": 0,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 9.7999902000098e-05,
+        "null_centred_mean": 0.012246020919891165,
+        "null_centred_ci95": [
+          0.004567844329048629,
+          0.02257754312806005
+        ],
+        "null_centred_cohen_dz": 0.677688312898642,
+        "null_centred_n_positive": 12,
+        "null_centred_p_sign_flip": 0.00042724609375,
+        "test": "WM Pooled: Theta-envelope R2_total",
+        "family": "WM envelope",
+        "role": "exploratory"
+      },
+      {
+        "n": 14,
+        "mean": 0.002468430474776007,
+        "ci95": [
+          0.0005062078798085883,
+          0.004574883493665186
+        ],
+        "median": 0.0014347767065663872,
+        "iqr": [
+          -0.00047237322667464184,
+          0.005595498101197195
+        ],
+        "n_positive": 9,
+        "cohen_dz": 0.6080697649667844,
+        "p_sign_flip": 0.02117919921875,
+        "values": [
+          0.008645929802376716,
+          0.002348469477366952,
+          -4.664159549202867e-05,
+          -0.0006142837704021795,
+          0.0013199327734462322,
+          0.0015496206396865423,
+          0.0003136949018063583,
+          -0.0031884214799547685,
+          -0.002090970015123804,
+          0.0071917356168601666,
+          0.005622366585086869,
+          -0.0012207719924362333,
+          0.005514892649528172,
+          0.0092124730541151
+        ],
+        "product_null_mean": 0.0032387419885864547,
+        "product_null_sd": 0.0011479550053307415,
+        "z_null": -0.6710293611102908,
+        "p_product_null": 0.7536322463677536,
+        "p_product_null_exceed_count": 753632,
+        "p_product_null_n_mc": 1000000,
+        "p_median_product_null": 0.9143440856559143,
+        "null_centred_mean": -0.0007703115138104476,
+        "null_centred_ci95": [
+          -0.0026140568339023777,
+          0.0011669936714214537
+        ],
+        "null_centred_cohen_dz": -0.20316546577881608,
+        "null_centred_n_positive": 5,
+        "null_centred_p_sign_flip": 0.77471923828125,
+        "test": "WM Pooled: Theta-envelope N_{T,tau}",
+        "family": "WM envelope",
+        "role": "exploratory"
+      },
+      {
+        "test": "CCEP All SEEG (N=35) LORO Pre R2_total",
+        "family": "Stimulation comparison",
+        "role": "exploratory",
+        "n": 35,
+        "mean": 0.03263777732499592,
+        "median": 0.030976885684260852,
+        "cohen_dz": 0.5394801822395456,
+        "null_centred_mean": 0.0319600979458991,
+        "null_centred_cohen_dz": 0.5356515649811165,
+        "product_null_mean": 0.0006776793790968134,
+        "product_null_sd": 0.007287943566113355,
+        "z_null": 4.385338285892265,
+        "p_sign_flip": 0.00128,
+        "null_centred_p_sign_flip": 0.00138
+      },
+      {
+        "test": "CCEP All SEEG (N=35) LORO Pre N_{T,tau}",
+        "family": "Stimulation comparison",
+        "role": "exploratory",
+        "n": 35,
+        "mean": 0.0022870615513431716,
+        "median": 0.006431972564635535,
+        "cohen_dz": 0.09529683907898673,
+        "null_centred_mean": -0.008421511160815251,
+        "null_centred_cohen_dz": -0.37678435740787464,
+        "product_null_mean": 0.010708572712158422,
+        "product_null_sd": 0.004260571108965662,
+        "z_null": -1.9766155628980306,
+        "p_sign_flip": 0.28718,
+        "null_centred_p_sign_flip": 0.98342
+      },
+      {
+        "test": "CCEP All SEEG (N=35) LORO Post R2_total",
+        "family": "Stimulation comparison",
+        "role": "exploratory",
+        "n": 35,
+        "mean": 0.2295067535357596,
+        "median": 0.20103165311890484,
+        "cohen_dz": 1.708427093603854,
+        "null_centred_mean": 0.17202404741009694,
+        "null_centred_cohen_dz": 1.6310549925510711,
+        "product_null_mean": 0.05748270612566264,
+        "product_null_sd": 0.008298573229989642,
+        "z_null": 20.72935222026253,
+        "p_sign_flip": 2e-05,
+        "null_centred_p_sign_flip": 2e-05
+      },
+      {
+        "test": "CCEP All SEEG (N=35) LORO Post N_{T,tau}",
+        "family": "Stimulation comparison",
+        "role": "exploratory",
+        "n": 35,
+        "mean": 0.10226988845847947,
+        "median": 0.08582938958893298,
+        "cohen_dz": 1.2697819258963277,
+        "null_centred_mean": 0.05115370971700639,
+        "null_centred_cohen_dz": 0.8570970043900175,
+        "product_null_mean": 0.05111617874147308,
+        "product_null_sd": 0.00584677006076275,
+        "z_null": 8.749054466891938,
+        "p_sign_flip": 2e-05,
+        "null_centred_p_sign_flip": 2e-05
+      },
+      {
+        "test": "CCEP Hipp (N=25) Post R2_total",
+        "family": "Stimulation comparison",
+        "role": "exploratory",
+        "n": 25,
+        "mean": 0.13644795987840574,
+        "median": 0.10379405049999524,
+        "cohen_dz": 1.038525404853778,
+        "null_centred_mean": 0.07761157460376263,
+        "null_centred_cohen_dz": 0.9630796240976697,
+        "product_null_mean": 0.05883638527464313,
+        "product_null_sd": 0.008654575412628502,
+        "z_null": 8.9676929142606,
+        "p_sign_flip": 2e-05,
+        "null_centred_p_sign_flip": 2e-05
+      },
+      {
+        "test": "CCEP Hipp (N=25) Post N_{T,tau}",
+        "family": "Stimulation comparison",
+        "role": "exploratory",
+        "n": 25,
+        "mean": 0.05883727930189784,
+        "median": 0.041480021576892206,
+        "cohen_dz": 0.9720084348918442,
+        "null_centred_mean": 0.01736941928438665,
+        "null_centred_cohen_dz": 0.4588763142290082,
+        "product_null_mean": 0.041467860017511196,
+        "product_null_sd": 0.007206663843454228,
+        "z_null": 2.4101886339770364,
+        "p_sign_flip": 2e-05,
+        "null_centred_p_sign_flip": 0.01526
+      },
+      {
+        "test": "Boran Units (N=8) R2_total",
+        "family": "Population spiking",
+        "role": "exploratory",
+        "n": 8,
+        "mean": 0.003661974808004408,
+        "median": 0.002684455087242979,
+        "cohen_dz": 1.2881396238221705,
+        "null_centred_mean": 0.0036085015091014082,
+        "null_centred_cohen_dz": 1.2770674821998675,
+        "product_null_mean": 5.34732989029998e-05,
+        "product_null_sd": 0.0003265323518959208,
+        "z_null": 11.050976995540047,
+        "p_sign_flip": 0.00390625,
+        "null_centred_p_sign_flip": 0.00390625
+      },
+      {
+        "test": "Boran Units (N=8) N_{T,tau}",
+        "family": "Population spiking",
+        "role": "exploratory",
+        "n": 8,
+        "mean": 0.0011828260834237797,
+        "median": 0.000674762364929037,
+        "cohen_dz": 1.065283660347137,
+        "null_centred_mean": 0.0005726471209863218,
+        "null_centred_cohen_dz": 0.48450540866534264,
+        "product_null_mean": 0.000610178962437458,
+        "product_null_sd": 0.00025633074538989795,
+        "z_null": 2.234016524686819,
+        "p_sign_flip": 0.00390625,
+        "null_centred_p_sign_flip": 0.1328125
+      },
+      {
+        "test": "Koessler Mesial IEDs (N=7) R2_total",
+        "family": "Mesial IEDs",
+        "role": "exploratory",
+        "n": 7,
+        "mean": 0.15300060367601334,
+        "median": 0.13626585250494289,
+        "cohen_dz": 2.211968689426023,
+        "null_centred_mean": 0.09983612626549011,
+        "null_centred_cohen_dz": 2.2132979951129004,
+        "product_null_mean": 0.05316447741052322,
+        "product_null_sd": 0.004864466225534522,
+        "z_null": 20.52355215078502,
+        "p_sign_flip": 0.0078125,
+        "null_centred_p_sign_flip": 0.0078125
+      },
+      {
+        "test": "Koessler Mesial IEDs (N=7) N_{T,tau}",
+        "family": "Mesial IEDs",
+        "role": "exploratory",
+        "n": 7,
+        "mean": 0.038650418255204176,
+        "median": 0.029014581032362718,
+        "cohen_dz": 1.9641938388829907,
+        "null_centred_mean": 0.021050268535569648,
+        "null_centred_cohen_dz": 1.167163439650758,
+        "product_null_mean": 0.01760014971963453,
+        "product_null_sd": 0.003063491711104729,
+        "z_null": 6.871331970400104,
+        "p_sign_flip": 0.0078125,
+        "null_centred_p_sign_flip": 0.015625
+      },
+      {
+        "test": "Zauli 256-ch Screened IEDs (N=7) R2_total",
+        "family": "HD-EEG IEDs",
+        "role": "exploratory",
+        "n": 7,
+        "mean": 0.2455901555643632,
+        "median": 0.21187796590521693,
+        "cohen_dz": 1.1550770907068773,
+        "null_centred_mean": 0.12060343663168048,
+        "null_centred_cohen_dz": 1.491770503005078,
+        "product_null_mean": 0.12498671893268269,
+        "product_null_sd": 0.008846438749568421,
+        "z_null": 13.632992896442563,
+        "p_sign_flip": 0.0078125,
+        "null_centred_p_sign_flip": 0.0078125
+      },
+      {
+        "test": "Zauli 256-ch Screened IEDs (N=7) N_{T,tau}",
+        "family": "HD-EEG IEDs",
+        "role": "exploratory",
+        "n": 7,
+        "mean": 0.07012108081359565,
+        "median": 0.054287638552069854,
+        "cohen_dz": 1.0766717939150066,
+        "null_centred_mean": 0.027962488164809722,
+        "null_centred_cohen_dz": 1.0640791270431484,
+        "product_null_mean": 0.042158592648785916,
+        "product_null_sd": 0.005044616022319074,
+        "z_null": 5.543035989477556,
+        "p_sign_flip": 0.0078125,
+        "null_centred_p_sign_flip": 0.0078125
+      },
+      {
+        "test": "Zauli 256-ch Screened Hipp (N=3) N_{T,tau}",
+        "family": "HD-EEG IEDs",
+        "role": "exploratory",
+        "n": 3,
+        "mean": 0.027817173399558092,
+        "median": 0.017276967140674733,
+        "cohen_dz": 1.0164923255020257,
+        "null_centred_mean": 0.007169655913508879,
+        "null_centred_cohen_dz": 0.9699332239799402,
+        "product_null_mean": 0.020647517486049212,
+        "product_null_sd": 0.00947988874178669,
+        "z_null": 0.7563016939118216,
+        "p_sign_flip": 0.125,
+        "null_centred_p_sign_flip": 0.125
+      },
+      {
+        "test": "Zauli 256-ch Screened Cort (N=4) N_{T,tau}",
+        "family": "HD-EEG IEDs",
+        "role": "exploratory",
+        "n": 4,
+        "mean": 0.1018490113741238,
+        "median": 0.09608349433651327,
+        "cohen_dz": 1.4621470011640478,
+        "null_centred_mean": 0.043557112353285354,
+        "null_centred_cohen_dz": 1.7961086963648871,
+        "product_null_mean": 0.05829189902083845,
+        "product_null_sd": 0.005232977013668887,
+        "z_null": 8.323581823407833,
+        "p_sign_flip": 0.0625,
+        "null_centred_p_sign_flip": 0.0625
+      }
+    ]
+  }
+}

@@ -1,6 +1,8 @@
-# Data and outputs (public datasets are downloaded separately; results are regenerated)
+# Data and outputs (public datasets are downloaded separately; derived summaries are tracked)
 data/
-results/
+results/*
+!results/derived/
+!results/derived/**
 verification/*_report.txt
 
 # Python

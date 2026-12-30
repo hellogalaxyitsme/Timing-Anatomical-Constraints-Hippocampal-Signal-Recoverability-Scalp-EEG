@@ -1,0 +1,82 @@
+{
+  "version": "2.0.0",
+  "description": "Complete analysis configuration for the cross-spectral variance decomposition, constant-phase separation, multi-cohort validation, and human-scale Monte Carlo benchmarks.",
+  "preprocessing": {
+    "working_memory_ds004752": {
+      "fs_target_hz": 200.0,
+      "filter_band_hz": [1.0, 45.0],
+      "analysis_band_hz": [2.0, 45.0],
+      "bandwidth_sensitivity_hz": [2.0, 30.0],
+      "epoch_duration_s": 8.0,
+      "multitaper": {"nw": 2.5, "k_tapers": 4},
+      "common_trial_harmonization": true,
+      "folds": {"n_folds": 4, "mode": "contiguous", "guard_gap_trials": 1, "guard_min_trials": 20},
+      "pca_rank": null
+    },
+    "ccep_stimulation_185ch": {
+      "fs_target_hz": 200.0,
+      "analysis_band_hz": [3.5, 40.0],
+      "window_duration_ms": 275,
+      "multitaper": {"nw": 1.5, "k_tapers": 2},
+      "folds": {"n_folds": 4, "mode": "interleaved"},
+      "depth_selection": "leave_one_run_out",
+      "primary_pca_rule": "min(12, max(2, floor((K_eff - 6) / 3)))",
+      "sweep_pca_caps": [2, 4, 6, 8, 10, 12, 16, 20],
+      "fixed_cohort_min_k_eff": 23
+    },
+    "ied_256ch": {
+      "analysis_band_hz": [2.0, 35.0],
+      "window_ms": [-250, 250],
+      "primary_pca_rule": "min(14, max(2, floor((K_eff - 6) / 3)))",
+      "sweep_pca_caps": [2, 4, 6, 8, 10, 12, 14, 18, 24],
+      "epoch_screening": {
+        "overlap_identical_samples_min": 32,
+        "flat_top_within_pct_of_max": 1.0,
+        "flat_top_min_ms": 8.0
+      }
+    }
+  },
+  "constraints": {
+    "timing_hierarchy": ["N_1", "N_T", "N_{T,0}", "N_{T,tau}", "N_{T'}"],
+    "spatial_intersections": ["N_A", "N_{AT}", "N_{AT'}"],
+    "primary_tau_max_s": 0.050,
+    "tau_max_sweep_ms": [5, 10, 20, 50, 100, 200],
+    "spatial_tolerance_eta2": {
+      "full_montage_19_23ch": 0.065,
+      "sparse_montage_8_10ch": 0.30,
+      "sensitivity_grid": [0.065, 0.0955, 0.12, 0.30]
+    },
+    "strict_mni152_hippocampal_box_mm": {
+      "abs_x": [16.0, 35.0],
+      "y": [-42.0, -7.0],
+      "z": [-28.0, -5.0]
+    }
+  },
+  "inference": {
+    "patient_refitted_surrogates": 400,
+    "working_memory_product_null_draws": 1000000,
+    "secondary_cohorts_product_null_draws": 100000,
+    "cohort_percentile_bootstrap_draws": 10000,
+    "paired_contrast_bootstrap_draws": 200000,
+    "sign_flip_exact_max_n": 25
+  },
+  "benchmarks": {
+    "human_scale_grid": {
+      "d": 18,
+      "L": 128,
+      "K_eff": 256,
+      "kappa": 500,
+      "R2_total_grid_pct": [5.0, 10.0, 15.0],
+      "incomp_share_grid_pct": [0.0, 15.0, 30.0, 50.0],
+      "grid_replications": 50,
+      "principal_cell_replications": 200,
+      "principal_cell_surrogates": 100
+    },
+    "nonoverlapping_coverage_and_paired_contrast": {
+      "independent_draws_per_scenario": 1400,
+      "nonoverlapping_cohorts": 100,
+      "cohort_size": 14,
+      "bootstrap_draws_per_cohort": 2000
+    }
+  }
+}

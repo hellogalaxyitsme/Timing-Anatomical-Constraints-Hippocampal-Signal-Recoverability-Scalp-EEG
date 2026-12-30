@@ -103,10 +103,34 @@ earlier outputs, so run them in this order:
 | 7 | `python analysis/wm_secondary.py` | `primary/` | band profile, ROI comparisons, rank and channel-subset analyses |
 | 8 | `python analysis/ied_epoch_screening.py` | `primary/` | IED epoch screening (overlap, flat-topped peaks) and screened 256-channel decomposition |
 | 9 | `python analysis/mesial_ied_nonoverlap.py` | `primary/` | mesial IED decomposition on overlap-screened epochs |
+| 10 | `python analysis/sensitivity_sweeps_and_controls.py --modules all` | `derived/` | delay-bound sweep ($\tau_{\max}\in[0,200]\text{ ms}$), $2\text{--}30\text{ Hz}$ restriction, referencing comparisons, sensor-chain & phase-slope simulations, HD-EEG PCA sweeps, $10^6$-draw WM group tests |
+| 11 | `python analysis/constant_phase_decomposition.py` | `derived/` | zero-delay constant-phase ($\mathcal{N}_{T,0}$) decomposition on `ds004752` ($B=400$ refitted surrogates) |
+| 12 | `python analysis/paired_constant_phase_bootstrap.py` | `derived/` | 200,000-draw paired patient-level percentile bootstrap and leave-one-patient-out contrasts for $\mathcal{N}_T \to \mathcal{N}_{T,0} \to \mathcal{N}_{T,\tau}$ |
+| 13 | `python analysis/human_scale_benchmarks.py` | `derived/` | 12-cell human-scale matched-baseline Monte Carlo grid ($R^2_{\mathrm{total}}\in\{5\%,10\%,15\%\}\times\{0\%,15\%,30\%,50\%\}$) |
+| 14 | `python analysis/theoretical_boundary_checks.py` | `derived/` | 500,000-draw isotropic Wishart phase-cone check, partially saturated boundary calibration, and exact sign-flip $p$-values |
+| 15 | `python analysis/fixed_cohort_pca_and_n200.py` | `derived/` | fixed-cohort ($n=28$) CCEP PCA rank plateau and high-replication ($n=200, B=100$) human-scale calibration |
+| 16 | `python analysis/paired_phase_delay_coverage.py` | `derived/` | non-overlapping 100-cohort ($1,400$ independent draws) interval-coverage evaluation and paired phase-plus-delay benchmark |
 
-Steps 6-9 accept `--smoke` for a reduced run (small permutation counts, two patients or subjects) written to
-`results/primary_smoke/`. Steps 4-9 use PyTorch on a CUDA GPU when available and fall back to the CPU, which is much
-slower.
+### Table-to-Script Reproducibility Map
+
+| Table | Content | Generating Script(s) | Derived Output (`results/derived/`) |
+|---|---|---|---|
+| Main Table IV & Supp. Table X | Multi-cohort decompositions, $z_{\mathrm{null}}$, $d_z$, exact $p_{\mathrm{sf}}$, $10^6$-draw WM tests | `primary_analyses.py`, `sensitivity_sweeps_and_controls.py`, `constant_phase_decomposition.py`, `theoretical_boundary_checks.py` | `wm_group_inference_1e6.json`, `wm_constant_phase_decomposition.json`, `theoretical_wishart_and_boundary_checks.json` |
+| Supp. Table V | Algebraic checks, coherent-null calibration, $H_1$ attenuation, short-window PCA, Wishart & boundary verification | `verification/verify_theory.py`, `calibration_and_cohorts.py`, `gpu_engines.py`, `theoretical_boundary_checks.py` | `theoretical_wishart_and_boundary_checks.json` |
+| Supp. Table VI | Human-scale grid ($n=50, 200$), non-overlapping 100-cohort coverage & paired phase/delay, sensor stress, phase-slope limits | `human_scale_benchmarks.py`, `fixed_cohort_pca_and_n200.py`, `paired_phase_delay_coverage.py`, `sensitivity_sweeps_and_controls.py` | `human_scale_benchmark_grid.json`, `hdeeg_fixed_cohort_pca_and_n200.json`, `paired_phase_delay_coverage.json`, `sensor_chain_stress.json`, `phase_slope_discriminator.json` |
+| Supp. Tables VII--IX | Patient-level WM decompositions (14 patients, 52 pairs), $H_3$ $\eta^2$ sensitivity, analysis chronology | `primary_analyses.py`, `constant_phase_decomposition.py`, `wm_secondary.py` | `wm_52_pairs_anatomy_summary.csv`, `wm_constant_phase_decomposition.json` |
+| Supp. Table XI | Phase/delay ($\tau_{\max}$), $2\text{--}30\text{ Hz}$, referencing, and HD-EEG PCA sweeps (eligible & fixed $n=28$) | `sensitivity_sweeps_and_controls.py`, `paired_constant_phase_bootstrap.py`, `fixed_cohort_pca_and_n200.py` | `wm_sensitivity_sweeps.json`, `wm_paired_constant_phase_bootstrap.json`, `hdeeg_pca_rank_sweeps.json`, `hdeeg_fixed_cohort_pca_and_n200.json` |
+
+### Two-Stage PCA Rank Selection
+- **Primary HD-EEG analyses** (`primary_analyses.py`) apply the outer degree-of-freedom rule $q_{\mathrm{prim}} = \min\{q_{\max}, \max(2, \lfloor(K_{\mathrm{eff}}-6)/3\rfloor)\}$ ($q_{\max}=12$ for 185-ch CCEP, $q_{\max}=14$ for 256-ch IEDs).
+- **PCA rank-sensitivity sweeps** (`sensitivity_sweeps_and_controls.py`, `fixed_cohort_pca_and_n200.py`) vary requested caps $q_{\mathrm{req}}\in[2,24]$ subject to $K_{\mathrm{eff}} > q_{\mathrm{req}} + 2$ and the inner precision guard $q = \min\{q_{\mathrm{req}}, \max(r+2, K_{\mathrm{eff}}-6)\}$ in `src/recoverability/crossval.py`.
+
+### Configuration and Derived Summaries Included
+- `configs/analysis_config_v2.json`: complete final analysis configuration ($B=400$, $10^6$-draw WM product-null, $2\times 10^5$-draw paired bootstrap, two-stage PCA rules, S3 MNI152 box, benchmark settings).
+- `results/derived/wm_52_pairs_anatomy_summary.csv`: machine-readable MNI152 midpoint coordinates, S3 flags, and pair-level decompositions for all 52 working-memory bipolar pairs.
+- `results/derived/*.json`: derived summary JSONs covering constant-phase separation, paired bootstrap contrasts, $10^6$-draw WM group tests, sensitivity sweeps, fixed-cohort PCA plateaus, human-scale benchmarks, non-overlapping coverage, and theoretical checks.
+
+Steps 6-9 accept reduced test flags; Steps 4-16 use PyTorch on a CUDA GPU when available and fall back to CPU.
 
 `configs/confirm_frozen.json` is the configuration frozen before the evaluation cohort was analyzed;
 `wm_baseline.py --split confirm` refuses to run if its SHA-256 lock does not match. Do not run `--freeze-config`, which
@@ -115,7 +139,6 @@ procedure, common trial sets, epoch screening) are implemented in the later step
 
 ## Reproducibility
 
-- All random streams are seeded; patient-level surrogates use B = 400 within-session permutations and group tests use
-  10^5 product-null draws (minimum attainable p = 1/100,001).
-- Outputs of steps 6-9 record their provenance (script name and SHA-256, settings, software versions, runtime).
+- All random streams are seeded; patient-level surrogates use B = 400 within-session permutations. Working-memory group product-null tests use $10^6$ Monte Carlo draws (minimum attainable $p = 10^{-6}$); secondary cohorts and sweeps use $10^5$ draws ($10^{-5}$), supplemented by standardized null deviations $z_{\mathrm{null}}$, Cohen's $d_z$, and exact sign-flip $p$-values.
+- Outputs record provenance (script name, settings, software versions, runtime).
 - Output paths are checked by `recoverability.assert_output_path_safe`, which refuses to write into any input dataset.

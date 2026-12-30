@@ -1,0 +1,93 @@
+{
+  "provenance": {
+    "script": "analysis/sensitivity_sweeps_and_controls.py",
+    "script_sha256": "1e8622294c94270dc8146f145496bb73fde31c954a974e5fcf48d5f112d4f1e4",
+    "mode": "full",
+    "settings": {
+      "module": "phase_disc",
+      "smoke": false
+    },
+    "started_utc": "2026-12-23T14:40:36.280001Z",
+    "numpy": "2.2.6",
+    "torch": "2.10.0+cu128",
+    "cuda": true,
+    "gpu": "NVIDIA RTX A5000",
+    "runtime_s": 205.5
+  },
+  "result": {
+    "scenarios": [
+      {
+        "scenario": "cortical_relay_pure_25ms",
+        "is_cortical_relay": true,
+        "n_reps": 100,
+        "R2_total_mean": 0.8046955035664345,
+        "NT_share_mean": 0.8066175631713216,
+        "NT_tau_share_mean": 0.7505234522254917,
+        "NT_loose_share_mean": 0.7033084010166213,
+        "oracle_R_const_mean": 0.9757570568317171,
+        "oracle_R_lin_mean": 0.9988390196362867,
+        "oracle_lin_gain_mean": 0.02308196280456964,
+        "oracle_lin_gain_sd": 0.004358334046360499,
+        "oracle_tau_median_ms": 23.250000000000007,
+        "blind_R_const_mean": 0.9964357464611218,
+        "blind_R_lin_mean": 0.9969002734442627,
+        "blind_lin_gain_mean": 0.0004645269831409704,
+        "blind_tau_median_ms": 1.0000000000000009
+      },
+      {
+        "scenario": "cortical_relay_dispersive_resonant",
+        "is_cortical_relay": true,
+        "n_reps": 100,
+        "R2_total_mean": 0.7540012104532536,
+        "NT_share_mean": 0.7187271659681378,
+        "NT_tau_share_mean": 0.7176561353364189,
+        "NT_loose_share_mean": 0.6593739207691844,
+        "oracle_R_const_mean": 0.9379056715516536,
+        "oracle_R_lin_mean": 0.9974361412171315,
+        "oracle_lin_gain_mean": 0.059530469665477904,
+        "oracle_lin_gain_sd": 0.00818219543025446,
+        "oracle_tau_median_ms": 40.49999999999999,
+        "blind_R_const_mean": 0.9772713249095183,
+        "blind_R_lin_mean": 0.9960451703679526,
+        "blind_lin_gain_mean": 0.018773845458434357,
+        "blind_tau_median_ms": 23.500000000000007
+      },
+      {
+        "scenario": "internal_hipp_constant_60deg",
+        "is_cortical_relay": false,
+        "n_reps": 100,
+        "R2_total_mean": 0.8117503346249155,
+        "NT_share_mean": 0.797044299737807,
+        "NT_tau_share_mean": 0.7292280161780751,
+        "NT_loose_share_mean": 0.7107192901852994,
+        "oracle_R_const_mean": 0.9982390367905759,
+        "oracle_R_lin_mean": 0.998526410996008,
+        "oracle_lin_gain_mean": 0.0002873742054323447,
+        "oracle_lin_gain_sd": 0.00036718969169586906,
+        "oracle_tau_median_ms": 0.2500000000000002,
+        "blind_R_const_mean": 0.9973558585627557,
+        "blind_R_lin_mean": 0.9978831758318643,
+        "blind_lin_gain_mean": 0.0005273172691086936,
+        "blind_tau_median_ms": 0.0
+      },
+      {
+        "scenario": "internal_hipp_conduction_delay_12ms",
+        "is_cortical_relay": false,
+        "n_reps": 100,
+        "R2_total_mean": 0.8111129191891396,
+        "NT_share_mean": 0.47783308095457727,
+        "NT_tau_share_mean": 0.44075144515023923,
+        "NT_loose_share_mean": 0.4310643200512649,
+        "oracle_R_const_mean": 0.9922455540856729,
+        "oracle_R_lin_mean": 0.9983312768563654,
+        "oracle_lin_gain_mean": 0.006085722770692367,
+        "oracle_lin_gain_sd": 0.00271420016278825,
+        "oracle_tau_median_ms": 11.249999999999996,
+        "blind_R_const_mean": 0.9832032590966248,
+        "blind_R_lin_mean": 0.9853205397101908,
+        "blind_lin_gain_mean": 0.002117280613565926,
+        "blind_tau_median_ms": 0.5000000000000004
+      }
+    ]
+  }
+}
