@@ -111,8 +111,21 @@ def main() -> None:
         ps = sw_by_sub[s]["tau_obs_grid"]["50"]
         ntt_s3.append(float(np.mean([v for v, m in zip(ps, mask) if m])))
 
+    disc_subs = [s for s in subs_all if nt0_by_sub[s]["split"] == "discovery"]
+    eval_subs = [s for s in subs_all if nt0_by_sub[s]["split"] == "evaluation"]
+
+    def _subset_arrays(sub_list):
+        return (
+            np.array([nt0_by_sub[s]["total_mean"] for s in sub_list]),
+            np.array([nt0_by_sub[s]["NT_mean"] for s in sub_list]),
+            np.array([nt0_by_sub[s]["NT0_mean"] for s in sub_list]),
+            np.array([float(np.mean(sw_by_sub[s]["tau_obs_grid"]["50"])) for s in sub_list]),
+        )
+
     out = {
         "pooled_all_label": run_paired_bootstrap(tot_all, nt_all, nt0_all, ntt_all, subs_all, seed=20261230),
+        "discovery_retrospective_label": run_paired_bootstrap(*_subset_arrays(disc_subs), disc_subs, seed=20261232),
+        "evaluation_retrospective_label": run_paired_bootstrap(*_subset_arrays(eval_subs), eval_subs, seed=20261233),
         "pooled_S3_coord": run_paired_bootstrap(np.array(tot_s3), np.array(nt_s3), np.array(nt0_s3), np.array(ntt_s3), subs_s3, seed=20261231),
     }
     out_path = DERIVED / "wm_paired_constant_phase_bootstrap.json"

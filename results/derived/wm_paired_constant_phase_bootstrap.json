@@ -54,6 +54,116 @@
       "sub01_contribution_pct": 57.6
     }
   },
+  "discovery_retrospective_label": {
+    "n_patients": 5,
+    "n_boot": 200000,
+    "ratios_pct": {
+      "NT": 42.0,
+      "NT_ci95": [
+        37.64,
+        47.51
+      ],
+      "NT0": 31.57,
+      "NT0_ci95": [
+        26.92,
+        38.23
+      ],
+      "NT_tau_50ms": 29.57,
+      "NT_tau_50ms_ci95": [
+        26.47,
+        33.43
+      ]
+    },
+    "paired_ratio_contrasts_pp": {
+      "constant_phase_drop": 10.43,
+      "constant_phase_drop_ci95": [
+        3.12,
+        19.72
+      ],
+      "incremental_delay_drop": 2.0,
+      "incremental_delay_drop_ci95": [
+        -0.71,
+        4.84
+      ],
+      "incremental_delay_drop_lopo": [
+        0.21,
+        3.17
+      ],
+      "constant_phase_share_of_reduction_pct": 83.93,
+      "constant_phase_share_ci95_pct": [
+        39.37,
+        103.85
+      ],
+      "constant_phase_share_lopo_pct": [
+        67.23,
+        98.63
+      ]
+    },
+    "absolute_variance_contrasts_pp": {
+      "constant_phase_drop_pp": 1.086,
+      "incremental_delay_drop_pp": 0.208,
+      "incremental_delay_drop_ci95_pp": [
+        -0.06,
+        0.6
+      ],
+      "sub01_contribution_pct": 92.8
+    }
+  },
+  "evaluation_retrospective_label": {
+    "n_patients": 9,
+    "n_boot": 200000,
+    "ratios_pct": {
+      "NT": 37.68,
+      "NT_ci95": [
+        29.59,
+        46.43
+      ],
+      "NT0": 29.18,
+      "NT0_ci95": [
+        22.87,
+        34.06
+      ],
+      "NT_tau_50ms": 28.48,
+      "NT_tau_50ms_ci95": [
+        22.03,
+        33.48
+      ]
+    },
+    "paired_ratio_contrasts_pp": {
+      "constant_phase_drop": 8.5,
+      "constant_phase_drop_ci95": [
+        3.56,
+        16.72
+      ],
+      "incremental_delay_drop": 0.69,
+      "incremental_delay_drop_ci95": [
+        0.1,
+        1.61
+      ],
+      "incremental_delay_drop_lopo": [
+        0.53,
+        0.99
+      ],
+      "constant_phase_share_of_reduction_pct": 92.47,
+      "constant_phase_share_ci95_pct": [
+        84.1,
+        98.56
+      ],
+      "constant_phase_share_lopo_pct": [
+        90.3,
+        93.94
+      ]
+    },
+    "absolute_variance_contrasts_pp": {
+      "constant_phase_drop_pp": 0.867,
+      "incremental_delay_drop_pp": 0.071,
+      "incremental_delay_drop_ci95_pp": [
+        0.01,
+        0.13
+      ],
+      "sub01_contribution_pct": null
+    }
+  },
   "pooled_S3_coord": {
     "n_patients": 11,
     "n_boot": 200000,
