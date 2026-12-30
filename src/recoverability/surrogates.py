@@ -31,6 +31,20 @@ def _fit_pooled_null_transfer(
 
     if null_name == "NT":
         fit_w = project_NAT(Syh_w, W_sub, basis=None)
+    elif null_name == "NT0":
+        inv_sh2_all = 1.0 / max(float(np.sum(Shh)), 1e-30)
+        ReW_sub = np.ascontiguousarray(W_sub.real)
+        WU_sub = np.einsum("fij,fj->fi", W_sub, Syh_w, optimize=True)
+        zr, zi = np.ascontiguousarray(WU_sub.real), np.ascontiguousarray(WU_sub.imag)
+        gzr = np.linalg.solve(ReW_sub, zr[:, :, None])[:, :, 0]
+        gzi = np.linalg.solve(ReW_sub, zi[:, :, None])[:, :, 0]
+        phi0_pool = 0.5 * float(
+            np.arctan2(
+                np.sum(inv_sh2_all * 2.0 * np.einsum("fi,fi->f", zr, gzi)),
+                np.sum(inv_sh2_all * (np.einsum("fi,fi->f", zr, gzr) - np.einsum("fi,fi->f", zi, gzi))),
+            )
+        )
+        fit_w = project_NT_smooth_delay(Syh_w, W_sub, f_band, 0.0, phi0_pool, basis=None)
     elif null_name == "NT_tau":
         tau0, phi0 = fit_smooth_delay_params(Syh_w, W_sub, f_band, weights=1.0 / max(float(np.sum(Shh)), 1e-30), basis=None, tau_max_s=tau_max_s)
         fit_w = project_NT_smooth_delay(Syh_w, W_sub, f_band, tau0, phi0, basis=None)
@@ -63,14 +77,18 @@ def _fit_pooled_null_transfer(
         d_null = float(B_sub.shape[1]) * 0.5  # real r-dimensional subspace
     elif null_name == "NAT_loose" and B_sub is not None:
         d_null = float(B_sub.shape[1] + 1) * 0.5
-    elif null_name == "NT":
+    elif null_name in ("NT", "NT0", "NT_tau"):
         d_null = float(q_sub) * 0.5
     elif null_name == "NT_loose":
         d_null = float(q_sub + 1) * 0.5
     else:
         d_null = float(q_sub) * 0.5
     noise_c2 = d_null / max(float(k_eff), 1.0)
-    shrink = np.sqrt(np.maximum(0.0, 1.0 - noise_c2 / np.maximum(c2_null, 1e-30)))[:, None]
+    shrink = np.where(
+        c2_null > 0.0,
+        np.sqrt(np.maximum(0.0, 1.0 - noise_c2 / np.maximum(c2_null, 1e-30))),
+        0.0,
+    )[:, None]
     return (fit_full * shrink) / shh_safe
 
 

@@ -33,6 +33,7 @@ from recoverability.io_datasets import list_ds004752_sessions, load_ds004752_ses
 from recoverability.nulls import project_NAT, project_NT_smooth_delay
 from recoverability.spectra import cross_spectra_from_tapers, multitaper_fft
 from recoverability.stats import bootstrap_ci, sign_flip_test
+from recoverability.surrogates import _fit_pooled_null_transfer
 
 
 def cv_nt_and_nt0(Y_b: np.ndarray, H_b: np.ndarray, f_band: np.ndarray, folds: list[np.ndarray]) -> dict:
@@ -101,30 +102,9 @@ def gpu_nt0_surrogates(
         for b in range(n_perm):
             perms[b] = rng.permutation(L)
 
-    Syy, Syh, Shh, k_all = cross_spectra_from_tapers(Y_b, H_b)
-    shh_safe = np.maximum(Shh, 1e-30)[:, None]
-    inv_sh2_all = 1.0 / max(float(np.sum(Shh)), 1e-30)
-    W_all, _, _, _ = compute_debiased_metric(Syy, k_all, basis=None, max_pca_rank=None)
-
-    # Optimal pooled phi_0 at tau = 0
-    ReW_all = np.ascontiguousarray(W_all.real)
-    WU_all = np.einsum("fij,fj->fi", W_all, Syh, optimize=True)
-    zr, zi = np.ascontiguousarray(WU_all.real), np.ascontiguousarray(WU_all.imag)
-    gzr = np.linalg.solve(ReW_all, zr[:, :, None])[:, :, 0]
-    gzi = np.linalg.solve(ReW_all, zi[:, :, None])[:, :, 0]
-    phi0_pool = 0.5 * float(
-        np.arctan2(
-            np.sum(inv_sh2_all * 2.0 * np.einsum("fi,fi->f", zr, gzi)),
-            np.sum(inv_sh2_all * (np.einsum("fi,fi->f", zr, gzr) - np.einsum("fi,fi->f", zi, gzi))),
-        )
-    )
-    fit_w = project_NT_smooth_delay(Syh, W_all, f_band, 0.0, phi0_pool, basis=None)
-    shr = np.clip(
-        1.0 - (M / k_all) / np.maximum(np.sum(np.abs(fit_w) ** 2, axis=1) / np.maximum(Shh, 1e-30), 1e-12),
-        0.0,
-        1.0,
-    )
-    F_hat = (fit_w / shh_safe) * shr[:, None]
+    # Exact Eq. (11) pooled empirical-Bayes null transfer for N_{T,0}
+    # (precision-weighted quadratic form W_all, d_null = d_eff / 2, square-root positive-part shrinkage)
+    F_hat = _fit_pooled_null_transfer(Y_b, H_b, f_band, "NT0", basis=None, max_pca_rank=None)
     H_pred_np = H_b[:, :, :, None] * F_hat[None, None, :, :]
     Xi_np = Y_b - H_pred_np
 
@@ -189,7 +169,13 @@ def gpu_nt0_surrogates(
     return cert_all
 
 
-def summarize_group(pats: list[dict], draws_map: dict[str, np.ndarray], mask_s3: bool = False, seed: int = 100) -> dict:
+def summarize_group(
+    pats: list[dict],
+    draws_map: dict[str, np.ndarray],
+    mask_s3: bool = False,
+    seed: int = 100,
+    n_mc: int = 1_000_000,
+) -> dict:
     tots, nts, nt0s, drs = [], [], [], []
     for p in pats:
         if mask_s3:
@@ -205,19 +191,46 @@ def summarize_group(pats: list[dict], draws_map: dict[str, np.ndarray], mask_s3:
             nts.append(float(np.mean(p["pair_obs"]["NT"])))
             nt0s.append(float(np.mean(p["pair_obs"]["NT0"])))
             drs.append(np.mean(draws_map[p["subject"]], axis=0))
-    tots = np.array(tots)
-    nts = np.array(nts)
-    nt0s = np.array(nt0s)
+    tots = np.array(tots, dtype=np.float64)
+    nts = np.array(nts, dtype=np.float64)
+    nt0s = np.array(nt0s, dtype=np.float64)
     n = len(nt0s)
     lo_m, hi_m = bootstrap_ci(nt0s, np.mean, n_boot=10000, seed=seed)
-    # Ratio of means bootstrap CI
     rng = np.random.default_rng(seed + 1)
     idx = rng.integers(0, n, size=(10000, n))
     boot_r = np.sum(nt0s[idx], axis=1) / np.sum(tots[idx], axis=1)
     r_lo, r_hi = float(np.quantile(boot_r, 0.025)), float(np.quantile(boot_r, 0.975))
-    mu_null = np.array([float(np.mean(d)) for d in drs])
-    var_null = np.array([float(np.var(d, ddof=1)) for d in drs])
-    z_null = float((np.mean(nt0s) - np.mean(mu_null)) / (np.sqrt(np.sum(var_null)) / n))
+
+    mu_null = np.array([float(np.mean(d)) for d in drs], dtype=np.float64)
+    var_null = np.array([float(np.var(d, ddof=1)) for d in drs], dtype=np.float64)
+    null_mean = float(np.mean(mu_null))
+    null_sd = float(np.sqrt(np.sum(var_null)) / n)
+    z_null = float((np.mean(nt0s) - null_mean) / null_sd)
+
+    cent = nt0s - mu_null
+    c_lo, c_hi = bootstrap_ci(cent, np.mean, n_boot=10000, seed=seed + 7)
+    c_sd = float(np.std(cent, ddof=1))
+    c_dz = float(np.mean(cent) / c_sd)
+    c_sf = sign_flip_test(cent, "greater")
+
+    rng_mc = np.random.default_rng(seed + 13)
+    obs_mean = float(np.mean(nt0s))
+    obs_med = float(np.median(nt0s))
+    exceed_mean = 0
+    exceed_med = 0
+    chunk = 100_000
+    rem = n_mc
+    while rem > 0:
+        cur = min(chunk, rem)
+        mat = np.empty((cur, n), dtype=np.float64)
+        for j, d in enumerate(drs):
+            mat[:, j] = d[rng_mc.integers(0, len(d), size=cur)]
+        exceed_mean += int(np.sum(np.mean(mat, axis=1) >= obs_mean))
+        exceed_med += int(np.sum(np.median(mat, axis=1) >= obs_med))
+        rem -= cur
+    p_pn = float((1 + exceed_mean) / (1 + n_mc))
+    p_med_pn = float((1 + exceed_med) / (1 + n_mc))
+
     sf = sign_flip_test(nt0s, "greater")
     sd = float(np.std(nt0s, ddof=1))
     return {
@@ -227,12 +240,27 @@ def summarize_group(pats: list[dict], draws_map: dict[str, np.ndarray], mask_s3:
         "NT_ratio_of_means_pct": round(100.0 * float(np.sum(nts) / np.sum(tots)), 2),
         "NT0_mean_pct": round(100.0 * float(np.mean(nt0s)), 3),
         "NT0_ci95_pct": [round(100.0 * lo_m, 3), round(100.0 * hi_m, 3)],
+        "NT0_median_pct": round(100.0 * float(np.median(nt0s)), 3),
+        "NT0_iqr_pct": [round(100.0 * float(np.quantile(nt0s, 0.25)), 3), round(100.0 * float(np.quantile(nt0s, 0.75)), 3)],
         "NT0_ratio_of_means_pct": round(100.0 * float(np.sum(nt0s) / np.sum(tots)), 2),
         "NT0_ratio_ci95_pct": [round(100.0 * r_lo, 2), round(100.0 * r_hi, 2)],
         "NT0_n_positive": int(np.sum(nt0s > 0)),
         "NT0_cohen_dz": round(float(np.mean(nt0s) / sd), 3),
+        "NT0_surrogate_mean_pct": round(100.0 * null_mean, 4),
+        "NT0_product_null_sd_pct": round(100.0 * null_sd, 5),
+        "NT0_null_centred_mean_pct": round(100.0 * float(np.mean(cent)), 3),
+        "NT0_null_centred_ci95_pct": [round(100.0 * c_lo, 3), round(100.0 * c_hi, 3)],
+        "NT0_null_centred_cohen_dz": round(c_dz, 3),
+        "NT0_null_centred_n_positive": int(np.sum(cent > 0)),
+        "NT0_null_centred_p_sign_flip": float(c_sf["p_value"]),
         "NT0_z_null": round(z_null, 2),
+        "NT0_p_product_null": p_pn,
+        "NT0_p_product_null_exceed_count": int(exceed_mean),
+        "NT0_p_product_null_n_mc": int(n_mc),
+        "NT0_p_median_product_null": p_med_pn,
         "NT0_p_sign_flip": float(sf["p_value"]),
+        "NT0_patient_values": nt0s.tolist(),
+        "NT0_patient_surrogate_means": mu_null.tolist(),
     }
 
 
@@ -335,6 +363,7 @@ def main():
             pair_draws.append(dr)
 
         draws_by_sub[sub] = np.stack(pair_draws, axis=0)
+        pair_surr_means = [float(np.mean(d)) for d in pair_draws]
         patients_out.append({
             "subject": sub,
             "split": "evaluation" if sub in eval_subs else "discovery",
@@ -342,9 +371,12 @@ def main():
             "pairs": bp_sel,
             "s3_mask": s3_mask,
             "pair_obs": pair_obs,
+            "pair_NT0_surrogate_mean": pair_surr_means,
             "total_mean": float(np.mean(pair_obs["total"])),
             "NT_mean": float(np.mean(pair_obs["NT"])),
             "NT0_mean": float(np.mean(pair_obs["NT0"])),
+            "NT0_surrogate_mean": float(np.mean(pair_surr_means)),
+            "NT0_null_centred_mean": float(np.mean(pair_obs["NT0"]) - np.mean(pair_surr_means)),
         })
         print(
             f"  [NT0] {sub} ({time.time()-t0:.1f}s): tot={100*np.mean(pair_obs['total']):.2f}%, "

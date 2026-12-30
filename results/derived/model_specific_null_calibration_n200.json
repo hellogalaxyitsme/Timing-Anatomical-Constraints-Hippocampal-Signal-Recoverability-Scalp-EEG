@@ -1,0 +1,119 @@
+{
+  "elapsed_s": 479.7,
+  "description": "Model-specific Eq. (11) residual-surrogate null verification (each estimator tested against its own fitted null transfer)",
+  "target_R2_total_pct": 10.0,
+  "target_share_pct": 0.0,
+  "n_reps": 200,
+  "n_perm": 100,
+  "surrogate_generators": {
+    "NT": "Eq. (11) pooled NT (d_null = d/2)",
+    "mim_marzetti": "Eq. (11) pooled NT (d_null = d/2)",
+    "NT0": "Eq. (11) pooled NT0 (d_null = d/2)",
+    "NT_tau": "Eq. (11) pooled NT_tau (d_null = d/2)",
+    "NT_loose_eb": "Eq. (11) pooled NT_loose (d_null = (d+1)/2)"
+  },
+  "est": {
+    "total": {
+      "mean_pct": 9.096,
+      "se_pct": 0.071,
+      "sd_pct": 1.002,
+      "bias_pct": -0.904,
+      "rmse_pct": 1.348
+    },
+    "mim_plugin": {
+      "mean_pct": 1.764,
+      "se_pct": 0.017,
+      "sd_pct": 0.241,
+      "bias_pct": 1.764,
+      "rmse_pct": 1.781
+    },
+    "mim_marzetti": {
+      "mean_pct": 0.007,
+      "se_pct": 0.017,
+      "sd_pct": 0.241,
+      "bias_pct": 0.007,
+      "rmse_pct": 0.241
+    },
+    "NT": {
+      "mean_pct": 0.01,
+      "se_pct": 0.019,
+      "sd_pct": 0.268,
+      "bias_pct": 0.01,
+      "rmse_pct": 0.268
+    },
+    "NT0": {
+      "mean_pct": 0.067,
+      "se_pct": 0.02,
+      "sd_pct": 0.287,
+      "bias_pct": 0.067,
+      "rmse_pct": 0.294
+    },
+    "NT_tau": {
+      "mean_pct": 0.109,
+      "se_pct": 0.02,
+      "sd_pct": 0.288,
+      "bias_pct": 0.109,
+      "rmse_pct": 0.308
+    },
+    "NT_loose_eb": {
+      "mean_pct": 0.004,
+      "se_pct": 0.016,
+      "sd_pct": 0.229,
+      "bias_pct": 0.004,
+      "rmse_pct": 0.228
+    }
+  },
+  "surrogate_mean_pct": {
+    "NT": 0.0019,
+    "NT0": 0.0644,
+    "NT_tau": 0.11,
+    "NT_loose": 0.089
+  },
+  "reject_alpha005_model_specific": {
+    "mim_marzetti": {
+      "k": 12,
+      "n": 200,
+      "rate": 0.06,
+      "ci95": [
+        0.0314,
+        0.1025
+      ]
+    },
+    "NT": {
+      "k": 8,
+      "n": 200,
+      "rate": 0.04,
+      "ci95": [
+        0.0174,
+        0.0773
+      ]
+    },
+    "NT0": {
+      "k": 12,
+      "n": 200,
+      "rate": 0.06,
+      "ci95": [
+        0.0314,
+        0.1025
+      ]
+    },
+    "NT_tau": {
+      "k": 11,
+      "n": 200,
+      "rate": 0.055,
+      "ci95": [
+        0.0278,
+        0.0963
+      ]
+    },
+    "NT_loose_eb": {
+      "k": 8,
+      "n": 200,
+      "rate": 0.04,
+      "ci95": [
+        0.0174,
+        0.0773
+      ]
+    }
+  }
+}

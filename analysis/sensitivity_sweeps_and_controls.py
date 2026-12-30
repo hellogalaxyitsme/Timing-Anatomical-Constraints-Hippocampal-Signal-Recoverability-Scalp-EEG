@@ -1464,7 +1464,7 @@ def main() -> int:
         V.log(f"=== Starting module '{m}' (smoke={args.smoke}) ===")
         t0 = time.time()
         prov = V.provenance("smoke" if args.smoke else "full", {"module": m, "smoke": args.smoke})
-        prov["script"] = "scripts/run_revision_v4_gaps.py"
+        prov["script"] = "analysis/sensitivity_sweeps_and_controls.py"
         prov["script_sha256"] = V.file_sha256(Path(__file__))
         res = fn(args.smoke)
         prov["runtime_s"] = round(time.time() - t0, 1)

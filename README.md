@@ -7,6 +7,7 @@ incompatible with explicit signal-generation constraints:
 | Constraint set | Model |
 |---|---|
 | `N_T` | instantaneous (zero-lag) conduction; strict-timing incompatibility equals a target-spectrum-weighted Multivariate Interaction Measure |
+| `N_{T,0}` | zero-delay constant phase offset (free `phi_0` in `[0, pi)`) |
 | `N_{T,tau}` | affine recording-chain phase (delay up to 50 ms plus constant phase) |
 | `N_{T'}` | arbitrary per-frequency scalar phase |
 | `N_A` | hippocampal forward subspace `span(B_r)` from 50 HCP-YA/HippUnfold BEM leadfields |
@@ -110,6 +111,7 @@ earlier outputs, so run them in this order:
 | 14 | `python analysis/theoretical_boundary_checks.py` | `derived/` | 500,000-draw isotropic Wishart phase-cone check, partially saturated boundary calibration, and exact sign-flip $p$-values |
 | 15 | `python analysis/fixed_cohort_pca_and_n200.py` | `derived/` | fixed-cohort ($n=28$) CCEP PCA rank plateau and high-replication ($n=200, B=100$) human-scale calibration |
 | 16 | `python analysis/paired_phase_delay_coverage.py` | `derived/` | non-overlapping 100-cohort ($1,400$ independent draws) interval-coverage evaluation and paired phase-plus-delay benchmark |
+| 17 | `python analysis/model_specific_null_calibration.py` | `derived/` | model-specific empirical-Bayes residual-surrogate null calibration ($n=200, B=100$) |
 
 ### Table-to-Script Reproducibility Map
 
@@ -117,7 +119,7 @@ earlier outputs, so run them in this order:
 |---|---|---|---|
 | Main Table IV & Supp. Table X | Multi-cohort decompositions, $z_{\mathrm{null}}$, $d_z$, exact $p_{\mathrm{sf}}$, $10^6$-draw WM tests | `primary_analyses.py`, `sensitivity_sweeps_and_controls.py`, `constant_phase_decomposition.py`, `theoretical_boundary_checks.py` | `wm_group_inference_1e6.json`, `wm_constant_phase_decomposition.json`, `theoretical_wishart_and_boundary_checks.json` |
 | Supp. Table V | Algebraic checks, coherent-null calibration, $H_1$ attenuation, short-window PCA, Wishart & boundary verification | `verification/verify_theory.py`, `calibration_and_cohorts.py`, `gpu_engines.py`, `theoretical_boundary_checks.py` | `theoretical_wishart_and_boundary_checks.json` |
-| Supp. Table VI | Human-scale grid ($n=50, 200$), non-overlapping 100-cohort coverage & paired phase/delay, sensor stress, phase-slope limits | `human_scale_benchmarks.py`, `fixed_cohort_pca_and_n200.py`, `paired_phase_delay_coverage.py`, `sensitivity_sweeps_and_controls.py` | `human_scale_benchmark_grid.json`, `hdeeg_fixed_cohort_pca_and_n200.json`, `paired_phase_delay_coverage.json`, `sensor_chain_stress.json`, `phase_slope_discriminator.json` |
+| Supp. Table VI | Human-scale grid ($n=50, 200$), model-specific null calibration, non-overlapping 100-cohort coverage & paired phase/delay, sensor stress, phase-slope limits | `human_scale_benchmarks.py`, `fixed_cohort_pca_and_n200.py`, `model_specific_null_calibration.py`, `paired_phase_delay_coverage.py`, `sensitivity_sweeps_and_controls.py` | `human_scale_benchmark_grid.json`, `hdeeg_fixed_cohort_pca_and_n200.json`, `model_specific_null_calibration_n200.json`, `paired_phase_delay_coverage.json`, `sensor_chain_stress.json`, `phase_slope_discriminator.json` |
 | Supp. Tables VII--IX | Patient-level WM decompositions (14 patients, 52 pairs), $H_3$ $\eta^2$ sensitivity, analysis chronology | `primary_analyses.py`, `constant_phase_decomposition.py`, `wm_secondary.py` | `wm_52_pairs_anatomy_summary.csv`, `wm_constant_phase_decomposition.json` |
 | Supp. Table XI | Phase/delay ($\tau_{\max}$), $2\text{--}30\text{ Hz}$, referencing, and HD-EEG PCA sweeps (eligible & fixed $n=28$) | `sensitivity_sweeps_and_controls.py`, `paired_constant_phase_bootstrap.py`, `fixed_cohort_pca_and_n200.py` | `wm_sensitivity_sweeps.json`, `wm_paired_constant_phase_bootstrap.json`, `hdeeg_pca_rank_sweeps.json`, `hdeeg_fixed_cohort_pca_and_n200.json` |
 
@@ -130,7 +132,7 @@ earlier outputs, so run them in this order:
 - `results/derived/wm_52_pairs_anatomy_summary.csv`: machine-readable MNI152 midpoint coordinates, S3 flags, and pair-level decompositions for all 52 working-memory bipolar pairs.
 - `results/derived/*.json`: derived summary JSONs covering constant-phase separation, paired bootstrap contrasts, $10^6$-draw WM group tests, sensitivity sweeps, fixed-cohort PCA plateaus, human-scale benchmarks, non-overlapping coverage, and theoretical checks.
 
-Steps 6-9 accept reduced test flags; Steps 4-16 use PyTorch on a CUDA GPU when available and fall back to CPU.
+Steps 6-9 accept reduced test flags; Steps 4-17 use PyTorch on a CUDA GPU when available and fall back to CPU.
 
 `configs/confirm_frozen.json` is the configuration frozen before the evaluation cohort was analyzed;
 `wm_baseline.py --split confirm` refuses to run if its SHA-256 lock does not match. Do not run `--freeze-config`, which
